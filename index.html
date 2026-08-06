@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>КадроСтарт — Подбор персонала за 2 недели</title>
+<title>КадроСтарт - Подбор персонала за 2 недели</title>
 <meta name="description" content="HR-агентство КадроСтарт: подбор линейного персонала и руководителей. Гарантия закрытия вакансии за 2 недели или бесплатное продолжение поиска.">
 
 <style>
   /* ============================================================
-     ПЕРЕМЕННЫЕ — здесь удобно поменять цвета и шрифт разом
+     ПЕРЕМЕННЫЕ - здесь удобно поменять цвета и шрифт разом
      ============================================================ */
   :root{
     --navy: #0e1b3d;        /* основной тёмно-синий */
     --navy-2: #16295c;      /* чуть светлее для градиентов/карточек на тёмном фоне */
-    --accent: #ff6a3d;      /* акцентный цвет кнопок CTA — можно заменить на свой бренд-цвет */
+    --accent: #ff6a3d;      /* акцентный цвет кнопок CTA - можно заменить на свой бренд-цвет */
     --accent-dark: #e6552a;
     --bg: #f6f7fb;          /* светлый фон секций */
     --bg-card: #ffffff;
@@ -134,7 +134,12 @@
     justify-content: space-between;
     height: 76px;
   }
-  /* логотип и CTA — правая часть хедера, меню — левее (по ТЗ логотип в правом верхнем углу) */
+  /* логотип - левый угол хедера, меню - по центру/справа от него, CTA - в самом правом углу */
+  .nav-left{
+    display:flex;
+    align-items:center;
+    gap: 14px;
+  }
   .nav-menu{
     display:flex;
     align-items:center;
@@ -148,20 +153,13 @@
   }
   .nav-menu a:hover{ opacity:1; color: var(--accent-dark); }
 
-  .nav-right{
-    display:flex;
-    align-items:center;
-    gap: 20px;
-  }
   .logo{
     font-weight: 800;
     font-size: 21px;
     letter-spacing: -0.01em;
     color: var(--navy);
-    order: 2; /* логотип уходит в самый правый угол */
   }
   .logo span{ color: var(--accent); }
-  .nav-cta{ order:1; }
 
   .burger{
     display:none;
@@ -174,7 +172,6 @@
     border-radius:10px;
     background:#fff;
     cursor:pointer;
-    order: 3;
   }
   .burger span{
     display:block;
@@ -315,11 +312,30 @@
   }
   .field input:focus,
   .field select:focus{ border-color: var(--accent); background:#fff; }
-  .form-note{
-    font-size: 12px;
+  /* Чекбокс согласия на обработку персональных данных */
+  .checkbox-field{
+    display:flex;
+    align-items:flex-start;
+    gap: 9px;
+    margin: 14px 0 18px;
+    cursor:pointer;
+  }
+  .checkbox-field input{
+    flex:none;
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    accent-color: var(--accent);
+    cursor:pointer;
+  }
+  .checkbox-field span{
+    font-size: 12.5px;
     color: var(--text-muted);
-    margin-top: 12px;
-    text-align:center;
+    line-height: 1.4;
+  }
+  .checkbox-field a{
+    color: var(--accent-dark);
+    text-decoration: underline;
   }
   .form-success{
     display:none;
@@ -459,7 +475,7 @@
   }
 
   /* ============================================================
-     КАК МЫ РАБОТАЕМ — степпер
+     КАК МЫ РАБОТАЕМ - степпер
      ============================================================ */
   .steps{
     display:flex;
@@ -753,21 +769,6 @@
   }
   .footer-col ul{ display:flex; flex-direction:column; gap: 10px; }
   .footer-col a:hover{ color:#fff; }
-  .footer-social{
-    display:flex;
-    gap: 10px;
-    margin-top: 16px;
-  }
-  .footer-social a{
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: rgba(255,255,255,.08);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size: 14px;
-  }
   .footer-bottom{
     display:flex;
     justify-content:space-between;
@@ -796,11 +797,19 @@
 
 <!-- ============================================================
      ХЕДЕР
-     Меню-якоря ведут на id секций ниже. Логотип — текстовый,
-     справа. Поменять название компании — здесь и в футере (2 места).
+     Меню-якоря ведут на id секций ниже. Логотип - текстовый,
+     слева (на мобильном бургер стоит левее логотипа). Поменять
+     название компании - здесь и в футере (2 места).
      ============================================================ -->
 <header id="header">
   <div class="container nav">
+    <div class="nav-left">
+      <!-- бургер виден только на мобильном и стоит левее логотипа -->
+      <button class="burger" id="burgerBtn" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="logo">Кадро<span>Старт</span></div>
+    </div>
     <nav class="nav-menu">
       <a href="#services">Услуги</a>
       <a href="#process">Как работаем</a>
@@ -809,13 +818,7 @@
       <a href="#faq">FAQ</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <div class="nav-right">
-      <a href="#lead-form" class="btn btn-accent nav-cta">Оставить заявку</a>
-      <div class="logo">Кадро<span>Старт</span></div>
-      <button class="burger" id="burgerBtn" aria-label="Открыть меню">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+    <a href="#lead-form" class="btn btn-accent nav-cta">Оставить заявку</a>
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="#services">Услуги</a>
@@ -829,15 +832,15 @@
 </header>
 
 <!-- ============================================================
-     HERO — первый экран. Меняйте заголовок/подзаголовок здесь.
+     HERO - первый экран. Меняйте заголовок/подзаголовок здесь.
      ============================================================ -->
 <section class="hero">
   <div class="container hero-grid">
     <div>
-      <h1>Закроем вакансию за <em>2 недели</em> — или продолжим поиск бесплатно</h1>
+      <h1>Закроем вакансию за <em>2 недели</em> - или продолжим поиск бесплатно</h1>
       <p class="hero-sub">
         Подбираем линейный персонал и руководителей под ваш бизнес: находим,
-        отбираем, проверяем на собеседовании и контролируем явку кандидатов —
+        отбираем, проверяем на собеседовании и контролируем явку кандидатов -
         вы встречаетесь только с сильными претендентами.
       </p>
       <div class="hero-actions">
@@ -851,7 +854,7 @@
       </div>
     </div>
 
-    <!-- Форма №1 — в hero -->
+    <!-- Форма №1 - в hero -->
     <div class="hero-form-card" id="lead-form">
       <h3>Оставить заявку на подбор</h3>
       <p>Перезвоним в течение 15 минут и уточним детали вакансии</p>
@@ -865,8 +868,11 @@
           <label for="hero-phone">Телефон</label>
           <input type="tel" id="hero-phone" name="phone" placeholder="+7 (___) ___-__-__" required>
         </div>
+        <label class="checkbox-field">
+          <input type="checkbox" name="consent" required>
+          <span>Даю согласие на обработку <a href="privacy.html" target="_blank" rel="noopener">персональных данных</a> и соглашаюсь с политикой конфиденциальности</span>
+        </label>
         <button type="submit" class="btn btn-accent btn-block">Отправить заявку</button>
-        <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="#privacy">политикой конфиденциальности</a></p>
       </form>
     </div>
   </div>
@@ -888,7 +894,7 @@
       <div class="pain-card">
         <div class="ico">⏳</div>
         <h3>Ищете сами месяцами</h3>
-        <p>Публикуете вакансию, разбираете десятки нерелевантных откликов — а закрыть позицию всё не получается.</p>
+        <p>Публикуете вакансию, разбираете десятки нерелевантных откликов - а закрыть позицию всё не получается.</p>
       </div>
       <div class="pain-card">
         <div class="ico">🧑‍💻</div>
@@ -898,7 +904,7 @@
       <div class="pain-card">
         <div class="ico">🎯</div>
         <h3>Не можете закрыть сложные позиции</h3>
-        <p>Редкие специалисты и руководители не откликаются на стандартные вакансии — нужен точечный поиск.</p>
+        <p>Редкие специалисты и руководители не откликаются на стандартные вакансии - нужен точечный поиск.</p>
       </div>
     </div>
   </div>
@@ -914,7 +920,7 @@
       <span class="eyebrow">Услуги и цены</span>
       <h2 class="section-title">Прозрачная стоимость без скрытых платежей</h2>
       <p class="section-sub" style="margin-left:auto;margin-right:auto;">
-        Платите за результат — оплата после выхода кандидата или по согласованным этапам
+        Платите за результат - оплата после выхода кандидата или по согласованным этапам
       </p>
     </div>
 
@@ -956,7 +962,7 @@
 </section>
 
 <!-- ============================================================
-     КАК МЫ РАБОТАЕМ — 7 шагов
+     КАК МЫ РАБОТАЕМ - 7 шагов
      ============================================================ -->
 <section class="section" id="process">
   <div class="container">
@@ -964,7 +970,7 @@
       <span class="eyebrow">Процесс</span>
       <h2 class="section-title">Как мы работаем</h2>
       <p class="section-sub" style="margin-left:auto;margin-right:auto;">
-        От заявки до выхода сотрудника — прозрачный процесс на каждом этапе
+        От заявки до выхода сотрудника - прозрачный процесс на каждом этапе
       </p>
     </div>
 
@@ -973,7 +979,7 @@
         <div class="step-marker"><div class="step-num">1</div><div class="step-line"></div></div>
         <div class="step-body">
           <h3>Заполняете бриф на подбор</h3>
-          <p>Рассказываете о вакансии, требованиях и условиях — это займёт 10 минут.</p>
+          <p>Рассказываете о вакансии, требованиях и условиях - это займёт 10 минут.</p>
         </div>
       </div>
       <div class="step">
@@ -1015,7 +1021,7 @@
         <div class="step-marker"><div class="step-num">7</div></div>
         <div class="step-body">
           <h3>Оффер или новые кандидаты</h3>
-          <p>Если кандидат подошёл — высылаем оффер. Если нет — корректируем критерии и приводим новых, пока вакансия не закроется.</p>
+          <p>Если кандидат подошёл - высылаем оффер. Если нет - корректируем критерии и приводим новых, пока вакансия не закроется.</p>
         </div>
       </div>
     </div>
@@ -1023,7 +1029,7 @@
 </section>
 
 <!-- ============================================================
-     ПОЧЕМУ МЫ — УТП
+     ПОЧЕМУ МЫ - УТП
      ============================================================ -->
 <section class="section" style="background:#fff;" id="why">
   <div class="container">
@@ -1034,28 +1040,28 @@
     <div class="why-grid">
       <div class="why-card">
         <div class="ico">⚡</div>
-        <h3>Скорость закрытия — 2 недели</h3>
+        <h3>Скорость закрытия - 2 недели</h3>
         <p>Гарантированный срок подбора благодаря отлаженному процессу и собственной базе кандидатов.</p>
       </div>
       <div class="why-card">
         <div class="ico">🔁</div>
         <h3>Гарантия бесплатной замены</h3>
-        <p>Если кандидат не прошёл испытательный срок — подберём замену без дополнительной оплаты.</p>
+        <p>Если кандидат не прошёл испытательный срок - подберём замену без дополнительной оплаты.</p>
       </div>
       <div class="why-card">
         <div class="ico">✅</div>
         <h3>Контроль явки кандидатов</h3>
-        <p>Мы лично напоминаем и подтверждаем встречу — вы не тратите время на неявки.</p>
+        <p>Мы лично напоминаем и подтверждаем встречу - вы не тратите время на неявки.</p>
       </div>
       <div class="why-card">
         <div class="ico">📝</div>
         <h3>Экспертное заключение по каждому</h3>
-        <p>К каждому резюме — наша оценка компетенций, мотивации и рисков найма.</p>
+        <p>К каждому резюме - наша оценка компетенций, мотивации и рисков найма.</p>
       </div>
       <div class="why-card">
         <div class="ico">🌍</div>
         <h3>Работаем по всей России</h3>
-        <p>Подбираем персонал как в крупных городах, так и в регионах — удалённо и на месте.</p>
+        <p>Подбираем персонал как в крупных городах, так и в регионах - удалённо и на месте.</p>
       </div>
       <div class="why-card">
         <div class="ico">📊</div>
@@ -1074,7 +1080,7 @@
   <div class="container">
     <div class="stats">
       <div class="stat"><b>[500+]</b><span>закрытых вакансий</span></div>
-      <div class="stat"><b>[11]</b><span>дней — среднее время подбора</span></div>
+      <div class="stat"><b>[11]</b><span>дней - среднее время подбора</span></div>
       <div class="stat"><b>[92%]</b><span>кандидатов проходят испытательный срок</span></div>
       <div class="stat"><b>[15+]</b><span>отраслей с опытом подбора</span></div>
     </div>
@@ -1085,7 +1091,8 @@
 </section>
 
 <!-- ============================================================
-     ОТЗЫВЫ — плейсхолдеры, замените на реальные
+     ОТЗЫВЫ - имена, должности и компании ниже вымышленные (для примера
+     оформления), замените на реальные отзывы клиентов
      ============================================================ -->
 <section class="section" style="background:#fff;" id="reviews">
   <div class="container">
@@ -1099,23 +1106,23 @@
         <p class="review-text">«Закрыли вакансию администратора за 9 дней, хотя сами искали больше месяца. Все кандидаты приходили точно в назначенное время».</p>
         <div class="review-author">
           <div class="review-avatar">ИИ</div>
-          <div><b>[Имя Фамилия]</b><span>[Должность, компания]</span></div>
+          <div><b>Ирина Игнатова</b><span>HR-директор, сеть кофеен «Городские зёрна»</span></div>
         </div>
       </div>
       <div class="review-card">
         <div class="review-stars">★★★★★</div>
-        <p class="review-text">«Подобрали руководителя отдела продаж — с заключением по каждому кандидату было легко принять решение. Взяли первого же из шорт-листа».</p>
+        <p class="review-text">«Подобрали руководителя отдела продаж - с заключением по каждому кандидату было легко принять решение. Взяли первого же из шорт-листа».</p>
         <div class="review-author">
           <div class="review-avatar">АС</div>
-          <div><b>[Имя Фамилия]</b><span>[Должность, компания]</span></div>
+          <div><b>Андрей Соколов</b><span>Коммерческий директор, ГК «СтройРезерв»</span></div>
         </div>
       </div>
       <div class="review-card">
         <div class="review-stars">★★★★★</div>
-        <p class="review-text">«Работаем с КадроСтарт по всем линейным позициям в наших филиалах — экономим HR-отделу минимум 20 часов в неделю».</p>
+        <p class="review-text">«Работаем с КадроСтарт по всем линейным позициям в наших филиалах - экономим HR-отделу минимум 20 часов в неделю».</p>
         <div class="review-author">
           <div class="review-avatar">МК</div>
-          <div><b>[Имя Фамилия]</b><span>[Должность, компания]</span></div>
+          <div><b>Марина Ковалёва</b><span>Управляющий партнёр, розничная сеть «Дом и уют»</span></div>
         </div>
       </div>
     </div>
@@ -1123,7 +1130,7 @@
 </section>
 
 <!-- ============================================================
-     FAQ — вопросы/ответы можно редактировать прямо в разметке
+     FAQ - вопросы/ответы можно редактировать прямо в разметке
      ============================================================ -->
 <section class="section" id="faq">
   <div class="container">
@@ -1134,15 +1141,15 @@
     <div class="faq-list" id="faqList">
       <div class="faq-item">
         <button class="faq-q">Что если кандидат не прошёл испытательный срок?<span class="plus">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner">Мы бесплатно подберём замену в рамках гарантийного периода — обычно это 2–3 месяца с момента выхода сотрудника, точный срок фиксируем в договоре.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Мы бесплатно подберём замену в рамках гарантийного периода - обычно это 2–3 месяца с момента выхода сотрудника, точный срок фиксируем в договоре.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q">Как устроена оплата?<span class="plus">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner">Работаем по предоплате или поэтапной оплате — часть при старте поиска, остальное после выхода кандидата на работу. Условия обсуждаем индивидуально под объём вакансий.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Работаем по предоплате или поэтапной оплате - часть при старте поиска, остальное после выхода кандидата на работу. Условия обсуждаем индивидуально под объём вакансий.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q">Работаете ли вы по регионам?<span class="plus">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner">Да, подбираем персонал по всей России — как удалённо, так и с выездом на локацию клиента при необходимости.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Да, подбираем персонал по всей России - как удалённо, так и с выездом на локацию клиента при необходимости.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q">Что если ни один кандидат не подошёл?<span class="plus">+</span></button>
@@ -1150,7 +1157,7 @@
       </div>
       <div class="faq-item">
         <button class="faq-q">Сколько кандидатов вы присылаете на вакансию?<span class="plus">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner">Обычно направляем 3–5 отобранных кандидатов на линейные позиции и 2–4 на руководящие — с резюме и нашим заключением по каждому.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Обычно направляем 3–5 отобранных кандидатов на линейные позиции и 2–4 на руководящие - с резюме и нашим заключением по каждому.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q">Как вы обеспечиваете конфиденциальность?<span class="plus">+</span></button>
@@ -1161,14 +1168,14 @@
 </section>
 
 <!-- ============================================================
-     ФИНАЛЬНЫЙ CTA — форма №2
+     ФИНАЛЬНЫЙ CTA - форма №2
      ============================================================ -->
 <section class="section" id="contacts">
   <div class="container">
     <div class="cta-final">
       <div>
         <span class="eyebrow" style="background:rgba(255,255,255,.1); color:var(--accent);">Начать подбор</span>
-        <h2>Оставьте заявку — перезвоним и подберём кандидатов уже сегодня</h2>
+        <h2>Оставьте заявку - перезвоним и подберём кандидатов уже сегодня</h2>
         <p>Расскажите о вакансии, и мы вернёмся с планом подбора и сроками в течение 15 минут в рабочее время.</p>
         <div class="hero-badges">
           <div class="hero-badge"><b>2 недели</b> гарантия срока</div>
@@ -1200,8 +1207,11 @@
               <input type="text" id="final-vacancy" name="vacancy" placeholder="Например, продавец-консультант">
             </div>
           </div>
+          <label class="checkbox-field">
+            <input type="checkbox" name="consent" required>
+            <span>Даю согласие на обработку <a href="privacy.html" target="_blank" rel="noopener">персональных данных</a> и соглашаюсь с политикой конфиденциальности</span>
+          </label>
           <button type="submit" class="btn btn-accent btn-block">Отправить заявку</button>
-          <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="#privacy">политикой конфиденциальности</a></p>
         </form>
       </div>
     </div>
@@ -1209,7 +1219,7 @@
 </section>
 
 <!-- ============================================================
-     ФУТЕР — контакты и реквизиты замените на реальные
+     ФУТЕР - контакты и реквизиты замените на реальные
      ============================================================ -->
 <footer>
   <div class="container">
@@ -1217,12 +1227,6 @@
       <div class="footer-col">
         <div class="footer-logo">Кадро<span>Старт</span></div>
         <p>HR-агентство полного цикла: подбираем линейный персонал и руководителей по всей России.</p>
-        <div class="footer-social">
-          <!-- ссылки на соцсети — заменить на реальные -->
-          <a href="#" aria-label="Telegram">TG</a>
-          <a href="#" aria-label="WhatsApp">WA</a>
-          <a href="#" aria-label="VK">VK</a>
-        </div>
       </div>
       <div class="footer-col">
         <h4>Компания</h4>
@@ -1245,7 +1249,7 @@
       <div class="footer-col">
         <h4>Реквизиты</h4>
         <ul>
-          <!-- юридические реквизиты — заменить на актуальные -->
+          <!-- юридические реквизиты - заменить на актуальные -->
           <li>ИП/ООО «КадроСтарт»</li>
           <li>ИНН [0000000000]</li>
           <li>ОГРН(ИП) [0000000000000]</li>
@@ -1254,7 +1258,7 @@
     </div>
     <div class="footer-bottom">
       <span>© <span id="year"></span> КадроСтарт. Все права защищены.</span>
-      <a href="#privacy" id="privacy">Политика конфиденциальности</a>
+      <a href="privacy.html">Политика конфиденциальности</a>
     </div>
   </div>
 </footer>
@@ -1262,7 +1266,7 @@
 <script>
   // ============================================================
   // JS: бургер-меню, аккордеон FAQ, обработка форм (заглушка)
-  // Чтобы подключить реальный приём заявок — замените блоки
+  // Чтобы подключить реальный приём заявок - замените блоки
   // "// TODO: интеграция" на fetch()/отправку в вашу CRM/бэкенд.
   // ============================================================
 
@@ -1312,7 +1316,7 @@
 
       var data = Object.fromEntries(new FormData(form).entries());
 
-      // TODO: интеграция — например:
+      // TODO: интеграция - например:
       // fetch('/api/lead', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) })
       console.log('Новая заявка (' + formId + '):', data);
 
