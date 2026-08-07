@@ -1284,10 +1284,13 @@
 
 <script>
   // ============================================================
-  // JS: бургер-меню, аккордеон FAQ, обработка форм (заглушка)
-  // Чтобы подключить реальный приём заявок - замените блоки
-  // "// TODO: интеграция" на fetch()/отправку в вашу CRM/бэкенд.
+  // JS: бургер-меню, аккордеон FAQ, отправка форм на бэкенд
   // ============================================================
+
+  // Адрес Yandex Cloud Function, которая принимает заявку и шлёт письмо.
+  // Вставьте сюда публичный URL функции (Yandex Cloud Console -> ваша
+  // функция -> вкладка "Триггеры"/"Обзор" -> "URL для вызова функции").
+  var LEAD_ENDPOINT_URL = 'ВСТАВЬТЕ_СЮДА_URL_ФУНКЦИИ';
 
   // --- Мобильное меню ---
   var burgerBtn = document.getElementById('burgerBtn');
@@ -1326,22 +1329,37 @@
     });
   });
 
-  // --- Обработка форм (ЗАГЛУШКА, замените на реальную отправку) ---
+  // --- Отправка форм на Yandex Cloud Function (см. LEAD_ENDPOINT_URL выше) ---
   function handleFormSubmit(formId, successId) {
     var form = document.getElementById(formId);
     var success = document.getElementById(successId);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
 
+      var submitBtn = form.querySelector('button[type="submit"]');
       var data = Object.fromEntries(new FormData(form).entries());
+      data.formId = formId;
 
-      // TODO: интеграция - например:
-      // fetch('/api/lead', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) })
-      console.log('Новая заявка (' + formId + '):', data);
+      if (submitBtn) { submitBtn.disabled = true; }
 
-      success.classList.add('show');
-      form.reset();
-      window.setTimeout(function () { success.classList.remove('show'); }, 6000);
+      fetch(LEAD_ENDPOINT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      })
+        .then(function (response) {
+          if (!response.ok) { throw new Error('bad response'); }
+          success.classList.add('show');
+          form.reset();
+          window.setTimeout(function () { success.classList.remove('show'); }, 6000);
+        })
+        .catch(function (err) {
+          console.error('Не удалось отправить заявку:', err);
+          alert('Не получилось отправить заявку. Попробуйте ещё раз или позвоните нам по телефону, указанному в футере.');
+        })
+        .finally(function () {
+          if (submitBtn) { submitBtn.disabled = false; }
+        });
     });
   }
 
