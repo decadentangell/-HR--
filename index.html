@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>КадроСтарт - Подбор персонала за 2 недели</title>
-<meta name="description" content="HR-агентство КадроСтарт: подбор линейного персонала и руководителей. Гарантия закрытия вакансии за 2 недели или бесплатное продолжение поиска.">
+<title>КадроСтарт - Подбор персонала в среднем за 2 недели</title>
+<meta name="description" content="HR-агентство КадроСтарт: подбор линейного персонала, специалистов и руководителей. Средний срок закрытия вакансии - 2 недели, бесплатная замена кандидата.">
 
 <style>
   /* ============================================================
@@ -146,7 +146,7 @@
     gap: 32px;
   }
   .nav-menu a{
-    font-size: 15px;
+    font-size: 16.5px;
     font-weight: 600;
     color: var(--text);
     opacity: .8;
@@ -155,7 +155,7 @@
 
   .logo{
     font-weight: 800;
-    font-size: 21px;
+    font-size: 26px;
     letter-spacing: -0.01em;
     color: var(--navy);
   }
@@ -220,9 +220,9 @@
     align-items:center;
   }
   .hero h1{
-    font-size: clamp(32px, 4.6vw, 54px);
+    font-size: clamp(28px, 3.8vw, 45px);
     font-weight: 800;
-    line-height: 1.12;
+    line-height: 1.16;
     letter-spacing: -0.02em;
   }
   .hero h1 em{
@@ -392,14 +392,14 @@
      ============================================================ */
   .price-grid{
     display:grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
   }
   .price-card{
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 20px;
-    padding: 36px 32px;
+    padding: 32px 26px;
     position: relative;
     display:flex;
     flex-direction:column;
@@ -470,7 +470,10 @@
     margin-top: 2px;
   }
 
-  @media (max-width: 780px){
+  @media (max-width: 980px){
+    .price-grid{ grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 620px){
     .price-grid{ grid-template-columns: 1fr; }
   }
 
@@ -837,19 +840,19 @@
 <section class="hero">
   <div class="container hero-grid">
     <div>
-      <h1>Закроем вакансию за <em>2 недели</em> - или продолжим поиск бесплатно</h1>
+      <h1>Подбираем персонал в среднем за <em>2 недели</em></h1>
       <p class="hero-sub">
-        Подбираем линейный персонал и руководителей под ваш бизнес: находим,
+        Линейный персонал, специалисты и руководители под ваш бизнес: находим,
         отбираем, проверяем на собеседовании и контролируем явку кандидатов -
-        вы встречаетесь только с сильными претендентами.
+        а если кандидат не подойдёт, бесплатно подберём замену.
       </p>
       <div class="hero-actions">
         <a href="#lead-form" class="btn btn-accent">Оставить заявку на подбор</a>
         <a href="#pricing" class="btn btn-ghost-light">Смотреть цены</a>
       </div>
       <div class="hero-badges">
-        <div class="hero-badge"><b>2 недели</b> на закрытие вакансии</div>
-        <div class="hero-badge"><b>от 28 000 ₽</b> за линейного сотрудника</div>
+        <div class="hero-badge"><b>2 недели</b> средний срок подбора</div>
+        <div class="hero-badge"><b>от 25 000 ₽</b> за линейного сотрудника</div>
         <div class="hero-badge"><b>Бесплатная</b> замена кандидата</div>
       </div>
     </div>
@@ -920,7 +923,7 @@
       <span class="eyebrow">Услуги и цены</span>
       <h2 class="section-title">Прозрачная стоимость без скрытых платежей</h2>
       <p class="section-sub" style="margin-left:auto;margin-right:auto;">
-        Платите за результат - оплата после выхода кандидата или по согласованным этапам
+        100% предоплата или разбивка платежа по этапам - без скрытых доплат
       </p>
     </div>
 
@@ -928,7 +931,7 @@
       <!-- Карточка 1: линейный персонал -->
       <div class="price-card">
         <h3>Линейный персонал</h3>
-        <div class="price">от 28 000 ₽ <small>/ за человека</small></div>
+        <div class="price">от 25 000 ₽ <small>/ за человека</small></div>
         <p class="price-desc">Продавцы, кассиры, водители, рабочие, операторы, курьеры и другой массовый и линейный персонал</p>
         <ul class="price-list">
           <li>Размещение и продвижение вакансии на всех площадках</li>
@@ -941,11 +944,27 @@
         <a href="#lead-form" class="btn btn-outline btn-block">Подобрать сотрудника</a>
       </div>
 
-      <!-- Карточка 2: руководители / ТОП -->
+      <!-- Карточка 2: менеджеры и специалисты -->
+      <div class="price-card">
+        <h3>Менеджеры и специалисты</h3>
+        <div class="price">от 35 000 ₽ <small>/ за человека</small></div>
+        <p class="price-desc">Менеджеры среднего звена, узкие специалисты и профильные сотрудники с релевантным опытом</p>
+        <ul class="price-list">
+          <li>Расширенный поиск по профильным площадкам и базам</li>
+          <li>Собеседование с оценкой профессиональных навыков</li>
+          <li>Проверка опыта и портфолио по профилю позиции</li>
+          <li>Контроль явки на собеседование к вам</li>
+          <li>Экспертное заключение по каждому кандидату</li>
+          <li>Гарантия бесплатной замены</li>
+        </ul>
+        <a href="#lead-form" class="btn btn-outline btn-block">Подобрать сотрудника</a>
+      </div>
+
+      <!-- Карточка 3: руководители / ТОП -->
       <div class="price-card price-card--featured">
         <span class="price-tag">Экспертный подбор</span>
         <h3>Руководители и ТОП-менеджмент</h3>
-        <div class="price">от 38 000 ₽ <small>/ за человека</small></div>
+        <div class="price">от 45 000 ₽ <small>/ за человека</small></div>
         <p class="price-desc">Руководители отделов, директора, узкие специалисты и управленцы с релевантным опытом</p>
         <ul class="price-list">
           <li>Прямой поиск и работа с рынком «пассивных» кандидатов</li>
@@ -1040,8 +1059,8 @@
     <div class="why-grid">
       <div class="why-card">
         <div class="ico">⚡</div>
-        <h3>Скорость закрытия - 2 недели</h3>
-        <p>Гарантированный срок подбора благодаря отлаженному процессу и собственной базе кандидатов.</p>
+        <h3>Средний срок подбора - 2 недели</h3>
+        <p>Быстрый подбор благодаря отлаженному процессу и собственной базе кандидатов.</p>
       </div>
       <div class="why-card">
         <div class="ico">🔁</div>
@@ -1061,7 +1080,7 @@
       <div class="why-card">
         <div class="ico">🌍</div>
         <h3>Работаем по всей России</h3>
-        <p>Подбираем персонал как в крупных городах, так и в регионах - удалённо и на месте.</p>
+        <p>Ищем и подбираем персонал по всей России, включая отдалённые регионы.</p>
       </div>
       <div class="why-card">
         <div class="ico">📊</div>
@@ -1141,15 +1160,15 @@
     <div class="faq-list" id="faqList">
       <div class="faq-item">
         <button class="faq-q">Что если кандидат не прошёл испытательный срок?<span class="plus">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner">Мы бесплатно подберём замену в рамках гарантийного периода - обычно это 2–3 месяца с момента выхода сотрудника, точный срок фиксируем в договоре.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Мы бесплатно подберём замену в рамках гарантийного периода - 1 месяц с момента выхода сотрудника, точный срок фиксируем в договоре.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q">Как устроена оплата?<span class="plus">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner">Работаем по предоплате или поэтапной оплате - часть при старте поиска, остальное после выхода кандидата на работу. Условия обсуждаем индивидуально под объём вакансий.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">100% предоплата либо разбивка платежа на этапы - условия согласовываем индивидуально под объём вакансий.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q">Работаете ли вы по регионам?<span class="plus">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner">Да, подбираем персонал по всей России - как удалённо, так и с выездом на локацию клиента при необходимости.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Да, мы ищем и подбираем персонал по всей России.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q">Что если ни один кандидат не подошёл?<span class="plus">+</span></button>
@@ -1157,7 +1176,7 @@
       </div>
       <div class="faq-item">
         <button class="faq-q">Сколько кандидатов вы присылаете на вакансию?<span class="plus">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner">Обычно направляем 3–5 отобранных кандидатов на линейные позиции и 2–4 на руководящие - с резюме и нашим заключением по каждому.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Обычно направляем 3–5 отобранных кандидатов на линейные позиции и 2–4 на руководящие - с резюме и нашим заключением по каждому. Подбор продолжается до тех пор, пока вакансия не будет успешно закрыта.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q">Как вы обеспечиваете конфиденциальность?<span class="plus">+</span></button>
@@ -1176,9 +1195,9 @@
       <div>
         <span class="eyebrow" style="background:rgba(255,255,255,.1); color:var(--accent);">Начать подбор</span>
         <h2>Оставьте заявку - перезвоним и подберём кандидатов уже сегодня</h2>
-        <p>Расскажите о вакансии, и мы вернёмся с планом подбора и сроками в течение 15 минут в рабочее время.</p>
+        <p>Расскажите о вакансии, и мы вернёмся с планом подбора и сроками в течение 1 рабочего дня.</p>
         <div class="hero-badges">
-          <div class="hero-badge"><b>2 недели</b> гарантия срока</div>
+          <div class="hero-badge"><b>2 недели</b> средний срок подбора</div>
           <div class="hero-badge"><b>0 ₽</b> за замену кандидата</div>
         </div>
       </div>
@@ -1249,7 +1268,6 @@
         <h4>Реквизиты</h4>
         <ul>
           <li>АО «РТА Холдинг»</li>
-          <li>Ген. директор: Вахуш Надия Али</li>
           <li>ИНН 9722113144 / КПП 772201001</li>
           <li>ОГРН 1267700054940</li>
           <li>Р/с 40701810238720002488</li>
