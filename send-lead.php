@@ -13,7 +13,7 @@ declare(strict_types=1);
 // ============================================================
 // НАСТРОЙКИ - при необходимости замените
 // ============================================================
-$TELEGRAM_BOT_TOKEN = '8875663188:AAEx4QsAaQ9HQOHtI3qDLMgjhLPEoBwtY7E';
+$TELEGRAM_BOT_TOKEN = '8875663188:AAEx4QsAaQ9HQOHtl3qDLMgjhLPEoBwtY7E';
 $TELEGRAM_CHAT_ID   = '-5302644633'; // группа "HR-VECTOR (Заявки с сайта HR-ВЕКТОР)"
 $ALLOWED_ORIGIN     = 'https://hr.rta-holding.ru'; // домен, с которого разрешены запросы
 
